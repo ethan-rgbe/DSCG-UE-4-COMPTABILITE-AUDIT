@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LE PRÉCIS — DSCG UE 4 Comptabilité et audit</title>
+<style>
+:root{--ink:#0b3d63;--navy:#0b3d63;--blue-mid:#1f6fb2;--gold:#9c7a2e;--gold-soft:#b89344;--beige:#f3ead9;--beige-line:#e2d4b4;--paper:#fff;--paper-line:#e0e0e0;--text:#26282b;--muted:#5d6670;--red:#a31621;--green:#2e6b3a;--bg:#faf7f0;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#e7e9ec;--navy:#e0e4e9;--blue-mid:#cdd4dc;--gold:#d4ad4f;--gold-soft:#e0bd66;--beige:#262a31;--beige-line:#363b44;--paper:#1b212a;--paper-line:#2b313b;--text:#d7dce3;--muted:#9aa3ae;--red:#ff7a7a;--green:#7fc68c;--bg:#14181f}}
+:root[data-theme="dark"]{--ink:#e7e9ec;--navy:#e0e4e9;--blue-mid:#cdd4dc;--gold:#d4ad4f;--gold-soft:#e0bd66;--beige:#262a31;--beige-line:#363b44;--paper:#1b212a;--paper-line:#2b313b;--text:#d7dce3;--muted:#9aa3ae;--red:#ff7a7a;--green:#7fc68c;--bg:#14181f}
+*{box-sizing:border-box}
+html{scroll-padding-top:4.5rem}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans)}
+a{color:var(--blue-mid)}
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff;border-bottom:3px solid var(--gold);padding:.55rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+:root[data-theme="dark"] header,:root:not([data-theme="light"]) header{}
+header .brand{font:700 1.05rem var(--serif);letter-spacing:.04em;color:#fff;text-decoration:none}
+header .brand small{font:400 .72rem var(--sans);opacity:.8;margin-left:.4rem;letter-spacing:0}
+header nav{display:flex;gap:.9rem;flex-wrap:wrap}
+header nav a{color:#fff;text-decoration:none;font-size:.9rem;opacity:.9}
+header nav a:hover,header nav a.on{opacity:1;text-decoration:underline;text-decoration-color:var(--gold-soft)}
+header input{flex:1 1 220px;min-width:0;padding:.45rem .7rem;border-radius:6px;border:1px solid transparent;font:inherit;font-size:.95rem;background:#fff;color:#26282b}
+header button{background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:6px;padding:.3rem .6rem;cursor:pointer;font-size:.85rem}
+main{max-width:980px;margin:0 auto;padding:1.2rem 1rem 4rem}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--navy);line-height:1.25}
+h1{font-size:1.7rem;margin:.2rem 0 .6rem}h2{font-size:1.3rem;margin:1.6rem 0 .5rem;border-bottom:1px solid var(--beige-line);padding-bottom:.25rem}h3{font-size:1.1rem}
+.crumb{font-size:.85rem;color:var(--muted);margin-bottom:.4rem}
+.card{background:var(--paper);border:1px solid var(--paper-line);border-radius:8px;padding:.8rem 1rem;margin:.5rem 0}
+.card.beige{background:var(--beige);border-color:var(--beige-line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem}
+.tag{display:inline-block;font-size:.72rem;padding:.08rem .5rem;border-radius:999px;border:1px solid var(--beige-line);background:var(--beige);color:var(--navy);margin-right:.3rem;white-space:nowrap}
+.tag.gold{border-color:var(--gold);color:var(--gold)}
+.tag.st-valide{border-color:var(--green);color:var(--green)}.tag.st-a-verifier{border-color:var(--gold);color:var(--gold)}.tag.st-brouillon{border-color:var(--muted);color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:.85rem}
+ul.nodes{list-style:none;padding:0;margin:0}
+ul.nodes li{display:flex;gap:.6rem;align-items:baseline;padding:.45rem .2rem;border-bottom:1px dashed var(--beige-line)}
+ul.nodes .id{font:600 .8rem var(--mono);color:var(--gold);min-width:3.2rem}
+.dot{width:.7rem;height:.7rem;border-radius:50%;display:inline-block;border:2px solid var(--muted);flex:none;align-self:center}
+.dot.en-cours{border-color:var(--gold);background:var(--gold-soft)}.dot.ok{border-color:var(--green);background:var(--green)}
+.incl li::marker{content:"✅ "}.excl li::marker{content:"⛔ "}
+.bar{height:.55rem;background:var(--beige);border:1px solid var(--beige-line);border-radius:6px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .ok{background:var(--green)}.bar .ec{background:var(--gold-soft)}
+.table-wrap{overflow-x:auto;margin:.6rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--paper-line);padding:.4rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--beige);color:var(--navy)}
+table.ecr{max-width:640px}table.ecr caption{caption-side:top;text-align:left;font-weight:600;padding:.2rem 0;color:var(--navy)}
+table.ecr td.n{text-align:right;font-family:var(--mono);white-space:nowrap}table.ecr td.c{font-family:var(--mono)}
+table.ecr tr.cr td.c{padding-left:2rem}
+.blk{border-left:4px solid var(--beige-line);background:var(--paper);border-radius:0 8px 8px 0;padding:.5rem 1rem;margin:.9rem 0}
+.blk .blk-h{font:600 .78rem var(--sans);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.2rem}
+.blk.regle{border-left-color:var(--navy)}.blk.regle .blk-h{color:var(--navy)}
+.blk.pedago{border-left-color:var(--gold)}.blk.pedago .blk-h{color:var(--gold)}
+.blk.exemple{border-left-color:var(--muted);border-left-style:dashed}.blk.exemple .blk-h{color:var(--muted)}
+blockquote{margin:.8rem 0;padding:.3rem .9rem;border-left:3px solid var(--gold);background:var(--beige)}
+code{font-family:var(--mono);font-size:.9em;background:var(--beige);padding:0 .25rem;border-radius:3px}
+button.b{font:inherit;font-size:.85rem;padding:.3rem .7rem;border-radius:6px;border:1px solid var(--navy);background:transparent;color:var(--navy);cursor:pointer;margin:.15rem .3rem .15rem 0}
+button.b.on{background:var(--navy);color:var(--paper)}
+.chips{margin:.5rem 0}.chips button{margin-right:.3rem}
+.hit{display:block;text-decoration:none;color:inherit}.hit:hover{border-color:var(--gold)}
+.hit b{color:var(--navy)}
+footer{max-width:980px;margin:0 auto;padding:1rem;color:var(--muted);font-size:.8rem;border-top:1px solid var(--beige-line)}
+@media print{header,footer,.noprint{display:none}main{max-width:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#/">LE PRÉCIS<small>DSCG UE 4 · Comptabilité et audit</small></a>
+  <nav id="nav"></nav>
+  <input id="q" type="search" placeholder="Rechercher (ex. impôt différé, goodwill, assertions…)" aria-label="Recherche" autocomplete="off">
+  <button id="theme" type="button" title="Thème clair/sombre" aria-label="Changer de thème">◐</button>
+</header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script id="bundle-data" type="application/json">__BUNDLE_JSON__</script>
+<script>
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById('bundle-data').textContent);
+var app=document.getElementById('app'),qIn=document.getElementById('q');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function norm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var TYPE_LABEL={notion:'Notion',methode:'Méthode',traitement:'Traitement',comparatif:'Comparatif FR/IFRS',norme:'Norme / texte','procedure-audit':"Procédure d'audit",'cas-pratique':'Cas pratique',synthese:'Synthèse'};
+var STATUT_LABEL={brouillon:'Brouillon','a-verifier':'À vérifier',valide:'Validé'};
+var PERIM={programme:'🟢 Au programme',limite:'🟡 Limité',exclu:'🔴 Hors programme',prerequis:'⚪ Prérequis DCG'};
+var REF_LABEL={FR:'Référentiel français',IFRS:'IFRS',commun:'FR + IFRS'};
+
+var nodes={},blocOf={},fiches={},byNode={};
+D.programme.blocs.forEach(function(b){b.noeuds.forEach(function(n){nodes[n.id]=n;blocOf[n.id]=b;byNode[n.id]=[]})});
+D.fiches.forEach(function(f){fiches[f.id]=f;f.noeuds.forEach(function(n){if(byNode[n])byNode[n].push(f)})});
+
+function cover(id){var l=byNode[id]||[];if(!l.length)return'vide';return l.some(function(f){return f.statut==='valide'})?'ok':'en-cours'}
+function dot(id){var c=cover(id);return '<span class="dot '+c+'" title="'+({vide:'Aucune fiche',ok:'Fiche validée','en-cours':'Fiche en cours'})[c]+'"></span>'}
+function favs(){return store.get('ue4_favoris',[])}
+function prog(){return store.get('ue4_progression',{})}
+
+/* ---------- navigation ---------- */
+function nav(route){
+  var items=[['#/','Accueil','home'],['#/programme','Programme','programme'],['#/couverture','Couverture','couverture'],['#/favoris','Favoris ('+favs().length+')','favoris']];
+  document.getElementById('nav').innerHTML=items.map(function(i){return '<a href="'+i[0]+'"'+(route===i[2]?' class="on"':'')+'>'+i[1]+'</a>'}).join('');
+}
+document.getElementById('foot').textContent='LE PRÉCIS — UE 4 · programme de l’arrêté du 4 août 2025 (session 2027) · build '+D.version+' · '+D.date+' · Contenu en cours de constitution : vérifier toute règle sur les textes officiels.';
+
+/* ---------- pages ---------- */
+function tags(f){return '<span class="tag">'+esc(TYPE_LABEL[f.type]||f.type)+'</span><span class="tag">'+esc(REF_LABEL[f.referentiel]||f.referentiel)+'</span><span class="tag">'+esc(PERIM[f.perimetre]||f.perimetre)+'</span><span class="tag st-'+f.statut+'">'+esc(STATUT_LABEL[f.statut]||f.statut)+'</span>'}
+function ficheCard(f){return '<a class="card hit" href="#/fiche/'+encodeURIComponent(f.id)+'"><b>'+esc(f.titre)+'</b><div class="small muted">'+esc(f.resume)+'</div><div>'+tags(f)+'</div></a>'}
+function blocStats(b){var t=b.noeuds.length,ok=0,ec=0;b.noeuds.forEach(function(n){var c=cover(n.id);if(c==='ok')ok++;else if(c==='en-cours')ec++});return{t:t,ok:ok,ec:ec}}
+function bar(s){return '<div class="bar" title="'+s.ok+' validé(s), '+s.ec+' en cours, '+(s.t-s.ok-s.ec)+' sans fiche"><i class="ok" style="width:'+(100*s.ok/s.t)+'%"></i><i class="ec" style="width:'+(100*s.ec/s.t)+'%"></i></div>'}
+
+function pageHome(){
+  var h='<h1>DSCG UE 4 — Comptabilité et audit</h1><p class="muted">Base de connaissances organisée selon le programme officiel (arrêté du 4 août 2025, applicable à partir de la session 2027). Épreuve écrite de 4 h, coefficient 1,5.</p><div class="grid">';
+  D.programme.blocs.forEach(function(b){var s=blocStats(b);
+    h+='<a class="card hit beige" href="#/bloc/'+b.id+'"><div class="small muted">Bloc '+b.numero+' · '+b.heures+' h</div><b>'+esc(b.titre)+'</b><div style="margin-top:.5rem">'+bar(s)+'</div><div class="small muted">'+s.t+' nœuds · '+s.ok+' validé(s) · '+s.ec+' en cours</div></a>'});
+  h+='</div><h2>Fiches</h2>';
+  var all=D.fiches;
+  h+=all.length?all.map(ficheCard).join(''):'<p class="muted">Aucune fiche pour le moment.</p>';
+  app.innerHTML=h;
+}
+function pageProgramme(){
+  var h='<h1>Programme officiel</h1><p class="muted">'+esc(D.programme._source)+'</p>';
+  D.programme.blocs.forEach(function(b){
+    h+='<h2><a href="#/bloc/'+b.id+'" style="text-decoration:none;color:inherit">Bloc '+b.numero+' — '+esc(b.titre)+' <span class="muted small">('+b.heures+' h)</span></a></h2><ul class="nodes">';
+    b.noeuds.forEach(function(n){h+='<li>'+dot(n.id)+'<span class="id">'+n.id+'</span><a href="#/noeud/'+n.id+'">'+esc(n.titre)+'</a></li>'});
+    h+='</ul>'});
+  app.innerHTML=h;
+}
+function pageBloc(id){
+  var b=D.programme.blocs.filter(function(x){return x.id===id})[0];if(!b)return notFound();
+  var h='<div class="crumb"><a href="#/programme">Programme</a></div><h1>Bloc '+b.numero+' — '+esc(b.titre)+'</h1><p class="muted">'+b.heures+' h (répartition indicative)</p>'+(b.cadrage?'<div class="card beige">'+esc(b.cadrage)+'</div>':'')+bar(blocStats(b))+'<ul class="nodes" style="margin-top:.8rem">';
+  b.noeuds.forEach(function(n){h+='<li>'+dot(n.id)+'<span class="id">'+n.id+'</span><a href="#/noeud/'+n.id+'">'+esc(n.titre)+'</a><span class="tag">'+esc(REF_LABEL[n.referentiel]||'')+'</span></li>'});
+  app.innerHTML=h+'</ul>';
+}
+function list(arr,cls){return arr&&arr.length?'<ul class="'+cls+'">'+arr.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':''}
+function pageNoeud(id){
+  var n=nodes[id];if(!n)return notFound();var b=blocOf[id],p=prog()[id]||'';
+  var h='<div class="crumb"><a href="#/programme">Programme</a> › <a href="#/bloc/'+b.id+'">Bloc '+b.numero+'</a></div><h1><span class="muted" style="font-family:var(--mono);font-size:1rem">'+n.id+'</span> '+esc(n.titre)+'</h1><div><span class="tag">'+esc(REF_LABEL[n.referentiel]||'')+'</span>'+(n.heures_partie?'<span class="tag">Partie : '+n.heures_partie+' h indicatives</span>':'')+'</div>';
+  h+='<div class="noprint" style="margin:.6rem 0"><button class="b'+(p==='acquis'?' on':'')+'" data-p="acquis">✔ Acquis</button><button class="b'+(p==='a-revoir'?' on':'')+'" data-p="a-revoir">↻ À revoir</button></div>';
+  h+='<h2>Connaissances et savoirs associés</h2>'+list(n.savoirs,'');
+  if(n.inclus&&n.inclus.length)h+='<h2>Inclus dans le programme</h2>'+list(n.inclus,'incl');
+  if(n.exclus&&n.exclus.length)h+='<h2>Exclus du programme</h2>'+list(n.exclus,'excl');
+  if(n.note)h+='<div class="card beige"><b>Précision :</b> '+esc(n.note)+'</div>';
+  if(n.renvois&&n.renvois.length)h+='<h2>Renvois</h2>'+list(n.renvois,'');
+  var fl=byNode[id];h+='<h2>Fiches rattachées</h2>'+(fl.length?fl.map(ficheCard).join(''):'<p class="muted">Aucune fiche pour ce nœud pour le moment.</p>');
+  app.innerHTML=h;
+  app.querySelectorAll('[data-p]').forEach(function(btn){btn.onclick=function(){var s=prog(),v=btn.getAttribute('data-p');if(s[id]===v)delete s[id];else s[id]=v;store.set('ue4_progression',s);pageNoeud(id)}});
+}
+function pageFiche(id){
+  var f=fiches[id];if(!f)return notFound();var isFav=favs().indexOf(id)>=0;
+  var h='<div class="crumb">'+f.noeuds.map(function(n){return nodes[n]?'<a href="#/noeud/'+n+'">'+n+' '+esc(nodes[n].titre)+'</a>':''}).join(' · ')+'</div><h1>'+esc(f.titre)+'</h1><div>'+tags(f)+'</div>';
+  h+='<div class="noprint" style="margin:.6rem 0"><button class="b'+(isFav?' on':'')+'" id="fav">'+(isFav?'★ Favori':'☆ Ajouter aux favoris')+'</button><button class="b" onclick="window.print()">Imprimer</button></div>';
+  if(f.statut!=='valide')h+='<div class="card beige small">⚠ Fiche « '+esc(STATUT_LABEL[f.statut])+' » : à contrôler sur les textes officiels avant de s’y fier.</div>';
+  h+='<article>'+f.html+'</article>';
+  var va=f.voir_aussi.filter(function(x){return fiches[x]});if(va.length)h+='<h2>Voir aussi</h2>'+va.map(function(x){return ficheCard(fiches[x])}).join('');
+  if(f.cite_par.length)h+='<h2>Cité par</h2>'+f.cite_par.map(function(x){return ficheCard(fiches[x])}).join('');
+  app.innerHTML=h;
+  document.getElementById('fav').onclick=function(){var l=favs(),i=l.indexOf(id);if(i>=0)l.splice(i,1);else l.push(id);store.set('ue4_favoris',l);nav('');pageFiche(id)};
+}
+function pageCouverture(){
+  var tot=0,ok=0,ec=0,h='<h1>Couverture du programme</h1><p class="muted">● validé · ● en cours · ○ sans fiche. Un nœud est « validé » s’il a au moins une fiche au statut validé.</p>';
+  D.programme.blocs.forEach(function(b){var s=blocStats(b);tot+=s.t;ok+=s.ok;ec+=s.ec;
+    h+='<h2>Bloc '+b.numero+' — '+esc(b.titre)+'</h2>'+bar(s)+'<ul class="nodes">'+b.noeuds.map(function(n){var p=prog()[n.id];return '<li>'+dot(n.id)+'<span class="id">'+n.id+'</span><a href="#/noeud/'+n.id+'">'+esc(n.titre)+'</a>'+(p?'<span class="tag gold">'+(p==='acquis'?'acquis':'à revoir')+'</span>':'')+'</li>'}).join('')+'</ul>'});
+  app.innerHTML='<div class="card beige"><b>Total : '+tot+' nœuds</b> — '+ok+' validé(s), '+ec+' en cours, '+(tot-ok-ec)+' sans fiche.</div>'+h;
+}
+function pageFavoris(){
+  var l=favs().filter(function(x){return fiches[x]});
+  app.innerHTML='<h1>Favoris</h1>'+(l.length?l.map(function(x){return ficheCard(fiches[x])}).join(''):'<p class="muted">Aucun favori. Ouvre une fiche et utilise « ☆ Ajouter aux favoris ».</p>');
+}
+
+/* ---------- recherche ---------- */
+var filt={kind:'',ref:''};
+function search(q){
+  var toks=norm(q).split(/[^a-z0-9]+/).filter(Boolean);if(!toks.length)return[];
+  var res=[];
+  D.search.forEach(function(d){var sc=0,ok=true;
+    for(var i=0;i<toks.length;i++){var t=toks[i],s=0;
+      if(d.t.indexOf(t)>=0){s+=5;if(new RegExp('(^|\\s)'+t).test(d.t))s+=3}
+      if(d.a&&d.a.indexOf(t)>=0)s+=4;
+      if(d.x.indexOf(t)>=0)s+=1;
+      if(!s){ok=false;break}sc+=s}
+    if(ok)res.push({d:d,s:sc+(d.k==='fiche'?1:0)})});
+  return res.sort(function(a,b){return b.s-a.s});
+}
+function pageSearch(q){
+  var r=search(q);
+  r=r.filter(function(x){if(filt.kind==='fiche'&&x.d.k!=='fiche')return false;if(filt.kind==='noeud'&&x.d.k!=='noeud')return false;
+    if(filt.ref){var ref=x.d.k==='fiche'?fiches[x.d.id].referentiel:nodes[x.d.id].referentiel;if(ref!==filt.ref&&ref!=='commun')return false}return true});
+  var h='<h1>Recherche</h1><div class="chips noprint">'+[['','Tout'],['fiche','Fiches'],['noeud','Programme']].map(function(c){return '<button class="b'+(filt.kind===c[0]?' on':'')+'" data-k="'+c[0]+'">'+c[1]+'</button>'}).join('')+' | '+[['','FR + IFRS'],['FR','Français'],['IFRS','IFRS']].map(function(c){return '<button class="b'+(filt.ref===c[0]?' on':'')+'" data-r="'+c[0]+'">'+c[1]+'</button>'}).join('')+'</div>';
+  h+='<p class="muted small">'+r.length+' résultat(s) pour « '+esc(q)+' »</p>';
+  h+=r.slice(0,60).map(function(x){var d=x.d;
+    if(d.k==='fiche')return ficheCard(fiches[d.id]);
+    var n=nodes[d.id];return '<a class="card hit" href="#/noeud/'+n.id+'"><b>'+n.id+' · '+esc(n.titre)+'</b><div class="small muted">Programme officiel — Bloc '+blocOf[n.id].numero+'</div></a>'}).join('');
+  app.innerHTML=h;
+  app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){filt.kind=b.getAttribute('data-k');pageSearch(q)}});
+  app.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){filt.ref=b.getAttribute('data-r');pageSearch(q)}});
+}
+function notFound(){app.innerHTML='<h1>Page introuvable</h1><p><a href="#/">Retour à l’accueil</a></p>'}
+
+/* ---------- routage ---------- */
+function route(){
+  var hsh=location.hash||'#/',m=hsh.match(/^#\/([^\/]*)\/?(.*)$/)||[],r=m[1]||'',arg=decodeURIComponent(m[2]||'');
+  nav(r||'home');window.scrollTo(0,0);
+  if(r==='recherche'){qIn.value=arg;return pageSearch(arg)}
+  if(r==='')return pageHome();
+  if(r==='programme')return pageProgramme();
+  if(r==='bloc')return pageBloc(arg);
+  if(r==='noeud')return pageNoeud(arg);
+  if(r==='fiche')return pageFiche(arg);
+  if(r==='couverture')return pageCouverture();
+  if(r==='favoris')return pageFavoris();
+  notFound();
+}
+qIn.addEventListener('input',function(){var v=qIn.value.trim();if(!v){location.hash='#/';return}
+  history.replaceState(null,'','#/recherche/'+encodeURIComponent(v));nav('');pageSearch(v)});
+window.addEventListener('hashchange',route);
+var th=document.getElementById('theme');
+th.onclick=function(){var cur=document.documentElement.getAttribute('data-theme');
+  var dark=cur?cur==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+  var next=dark?'light':'dark';document.documentElement.setAttribute('data-theme',next);store.set('ue4_theme',next)};
+var saved=store.get('ue4_theme',null);if(saved)document.documentElement.setAttribute('data-theme',saved);
+route();
+})();
+</script>
+</body>
+</html>
